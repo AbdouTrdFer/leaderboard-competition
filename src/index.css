@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Competition Theme - Deep Space Blue with Cyan Accents */
+    --background: 213 63% 12%;
+    --background-secondary: 213 59% 16%;
+    --foreground: 210 40% 98%;
+
+    --card: 213 44% 20%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 213 44% 20%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 167 100% 70%;
+    --primary-foreground: 213 63% 12%;
+
+    --secondary: 203 61% 59%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 213 44% 25%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 167 100% 70%;
+    --accent-foreground: 213 63% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 44% 25%;
+    --input: 213 44% 22%;
+    --ring: 167 100% 70%;
+
+    --radius: 0.75rem;
+
+    /* Medal Colors */
+    --rank-gold: 51 100% 50%;
+    --rank-silver: 0 0% 75%;
+    --rank-bronze: 30 52% 64%;
+
+    /* Status Colors */
+    --status-qualified: 142 76% 36%;
+    --status-not-qualified: 0 72% 51%;
+
+    /* Glow Effects */
+    --glow-gold: 0 0 20px hsl(51 100% 50% / 0.5);
+    --glow-silver: 0 0 20px hsl(0 0% 75% / 0.5);
+    --glow-bronze: 0 0 20px hsl(30 52% 64% / 0.5);
+    --glow-cyan: 0 0 15px hsl(167 100% 70% / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background-secondary));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer components {
+  /* Glow effects for top ranks */
+  .rank-glow-gold {
+    box-shadow: var(--glow-gold);
+    border-color: hsl(var(--rank-gold) / 0.5);
+  }
+
+  .rank-glow-silver {
+    box-shadow: var(--glow-silver);
+    border-color: hsl(var(--rank-silver) / 0.5);
+  }
+
+  .rank-glow-bronze {
+    box-shadow: var(--glow-bronze);
+    border-color: hsl(var(--rank-bronze) / 0.5);
+  }
+
+  /* Hover effects */
+  .leaderboard-row {
+    transition: var(--transition-smooth);
+  }
+
+  .leaderboard-row:hover {
+    transform: translateX(4px);
+    background: hsl(var(--card) / 0.8);
+  }
+}
